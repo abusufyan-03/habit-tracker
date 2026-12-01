@@ -28,9 +28,9 @@ export function HabitProvider({children}: HabitProviderProps) {
       curr.map(h => {
         if(h.id !== id) return h;
 
-        const alreadyDone = h.completion.some(c => isSameDay(c, date));
+        const alreadyDone = h.completion.some(completedDate => isSameDay(completedDate, date));
         const completion = alreadyDone? 
-        h.completion.filter(c => !isSameDay(c, date))
+        h.completion.filter(completedDate => !isSameDay(completedDate, date))
         : [...h.completion, date]
 
         return {...h, completion};
